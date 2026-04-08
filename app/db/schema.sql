@@ -3,13 +3,15 @@ create table if not exists users (
     email text unique not null,
     password text not null,
     role text check(role in ('student','company','admin')) not null,
-    blacklist integer default 0
+    blacklist integer default 0,
+    isVerified integer default 0
 );
 
 create table if not exists company (
     ID integer primary key,
     name text not null,
-    description text not null,
+    website text not null,
+    description text,
 
     foreign key(ID) references users(ID)
 );
