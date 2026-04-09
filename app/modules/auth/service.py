@@ -62,7 +62,7 @@ def login_user(email, password):
     if user['blacklist']:
         return None, "Account Suspended"
     
-    if not user['isVerified']:
+    if user['isVerified'] != 1:
         return None, "Account is pending admin verification"
 
     return user, None    

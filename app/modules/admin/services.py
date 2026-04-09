@@ -1,0 +1,73 @@
+from app.db import get_db
+from .queries import getCompanyCount, getStudentCount, getDriveCount, getApplicationsCount
+from .queries import getVerifiedCompanies, getNotVerifiedCompanies, verifyComp
+from .queries import getStudents
+from .queries import blacklist
+from .queries import drives, isApprovedDrive, setDriveApproval
+from .queries import Applications
+
+def getCount():
+    db = get_db()
+    companyCount = getCompanyCount(db)
+    studentCount = getStudentCount(db)
+    driveCount = getDriveCount(db)
+    applicationsCount = getApplicationsCount(db)
+    return companyCount, studentCount, driveCount, applicationsCount
+
+def getCompanyList(q):
+    db = get_db()
+    notVerifiedCompanyList = getNotVerifiedCompanies(db, q)
+    verifiedCompanyList = getVerifiedCompanies(db, q)
+    
+    return notVerifiedCompanyList, verifiedCompanyList
+
+def verify(id, isVerified):
+    db = get_db()
+    try:
+        verifyComp(db, id, isVerified)
+        db.commit()
+    except Exception as e:
+        db.rollback()
+        return str(e)
+    return None
+
+def getStudentList(q=None):
+    db = get_db()
+    studentList = getStudents(db, q)
+    return studentList
+
+def blacklistUser(id):
+    db = get_db()
+    try:
+        blacklist(db, id)
+        db.commit()
+    except Exception as e:
+        db.rollback()
+        return str(e)
+    return None
+
+def getDrives():
+    db = get_db()
+    pastDrives = drives(db, status='expired')
+    currentDrives = drives(db)
+    cancelledDrives = drives(db, status='cancelled')
+    pendingDrives = isApprovedDrive(db, isApproved=0)
+    rejectedDrives = isApprovedDrive(db, isApproved=-1)
+    return pastDrives, currentDrives, cancelledDrives, pendingDrives, rejectedDrives
+
+def setApproval(driveID, isApproved):
+    db = get_db()
+
+    try:
+        setDriveApproval(db, driveID, isApproved)
+        db.commit()
+    except Exception as e:
+        db.rollback()
+        return str(e)
+    return None
+
+def getApplications():
+    db = get_db()
+
+    applicationsList = Applications(db)
+    return applicationsList

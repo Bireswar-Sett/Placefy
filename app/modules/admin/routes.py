@@ -1,7 +1,102 @@
-from flask import Blueprint, render_template
+from flask import Blueprint, render_template, request, redirect, url_for, flash
+from .services import getCount, getCompanyList, verify, getStudentList, blacklistUser, getDrives, setApproval, getApplications
 
 admin_bp = Blueprint('admin', __name__, url_prefix='/admin', template_folder='templates')
 
-@admin_bp.route('/dashboard', mehtods=['GET', 'POST',])
+@admin_bp.route('/dashboard')
 def dashboard():
-    return render_template('admin/Dashboard')
+    companyCount, studentCount, driveCount, applicationsCount = getCount()
+    stats={
+        "companyCount": companyCount,
+        "studentCount": studentCount,
+        "driveCount": driveCount,
+        "applicationsCount": applicationsCount
+    }
+    #Some more filtered numbers during making of charts
+    return render_template('admin/Dashboard.html', stats = stats)
+
+@admin_bp.route('/companies')
+def companies():
+    q = request.args.get('q', '').strip()
+
+    notVerifiedCompanyList, verifiedCompanyList = getCompanyList(q)
+    return render_template('admin/companies.html', 
+                           notVerifiedCompanyList = notVerifiedCompanyList, 
+                           verifiedCompanyList = verifiedCompanyList)
+
+@admin_bp.route('/companies/<int:company_id>/verify', methods = ['POST'])
+def rejectCompany(company_id):
+    error = verify(company_id, 1)
+    
+    if error:
+        flash("Something went wrong")
+        return redirect(url_for('admin.companies'))
+    
+    flash('Company verified')
+    return redirect(url_for('admin.companies'))
+
+@admin_bp.route('/companies/<int:company_id>/reject', methods = ['POST'])
+def verifyCompany(company_id):
+    error = verify(company_id, -1)
+    
+    if error:
+        flash("Something went wrong")
+        return redirect(url_for('admin.companies'))
+    
+    flash('Company rejected')
+    return redirect(url_for('admin.companies'))
+
+@admin_bp.route('/students')
+def students():
+    q = request.args.get('q', '').strip()
+
+    students = getStudentList(q)
+
+    return render_template('admin/students.html',
+                           students = students)
+
+@admin_bp.route('/blacklist/<int:userID>', methods = ['POST'])
+def blacklistRoute(userID):
+    error = blacklistUser(userID)
+
+    if error:
+        flash("Something went wrong")
+        return redirect(url_for('admin.companies'))
+    
+    flash('User blacklisted')
+    return redirect(url_for('admin.companies'))
+
+@admin_bp.route('/drive')
+def drives():
+    pastDrives, currentDrives, cancelledDrives, pendingDrives, rejectedDrives = getDrives()
+
+    return render_template('admin/drives.html',
+                           pastDrives = pastDrives,
+                           currentDrives = currentDrives,
+                           cancelledDrives = cancelledDrives,
+                           pendingDrives = pendingDrives,
+                           rejectedDrives = rejectedDrives)
+
+@admin_bp.route('/drive/<int:driveID>/approve', methods = ['POST'])
+def approveDrive(driveID):
+    error = setApproval(driveID, 1)
+    if error:
+        flash("Something went wrong")
+        return redirect(url_for('admin.drives'))
+    flash("Drive approved")
+    return redirect(url_for('admin.drives'))
+
+@admin_bp.route('/drive/<int:driveID>/reject', methods = ['POST'])
+def rejectDrive(driveID):
+    error = setApproval(driveID, -1)
+    if error:
+        flash("Something went wrong")
+        return redirect(url_for('admin.drives'))
+    flash("Drive rejected")
+    return redirect(url_for('admin.drives'))
+
+@admin_bp.route('/applications')
+def applications():
+    applicationsList = getApplications()
+    return render_template('admin/applicaitons.html',
+                           applicationsList = applicationsList)

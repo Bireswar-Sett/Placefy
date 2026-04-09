@@ -26,7 +26,6 @@ def studentRegister():
 
     return render_template('auth/studentRegister.html', error= None)
 
-
 @auth_bp.route('/register/company', methods = ['POST', 'GET'])
 def companyRegister():
     if request.method == 'POST':
@@ -76,7 +75,7 @@ def login():
         session['user_id'] = user['ID']
         session['role'] = user['role']
 
-        return redirect(url_for('dashboard'))
+        return redirect(url_for('auth.dashboard'))
 
     return render_template('auth/login.html', error = None)
 

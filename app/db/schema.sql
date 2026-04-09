@@ -40,6 +40,8 @@ create table if not exists jobPosting(
     created_at datetime default current_timestamp,
     deadline datetime not null,
     status text check(status in ('active','expired','cancelled')) default 'active',
+    isApproved integer default 0,
+    -- -1 = rejected, 0 = pending, 1 = approved
 
     foreign key(companyID) references company(ID)
 );

@@ -5,8 +5,7 @@ def get_user_by_email(db, email):
 
 def create_user(db, email, password, role, isVerified):
     cursor = db.execute(
-        'insert into users (email, password, role, isVerified) values (?, ?, ?, ?)', 
-        (email, password, role, isVerified)
+        'insert into users (email, password, role, isVerified) values (?, ?, ?, ?)', (email, password, role, isVerified)
     )
     return cursor.lastrowid
 
