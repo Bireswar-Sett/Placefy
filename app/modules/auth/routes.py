@@ -12,12 +12,12 @@ def studentRegister():
 
         errors = validate_register(email, password)
         if errors:
-            return render_template('auth/registerStudent.html', errors=errors)
+            return render_template('auth/studentRegister.html', errors=errors)
 
         student, error = register_student(email, password, name)
 
         if error:
-            return render_template('auth/registerStudent.html', error = error)
+            return render_template('auth/studentRegister.html', error = error)
         
         session['user_id'] = student['ID']
         session['role'] = student['role']
@@ -91,4 +91,9 @@ def dashboard():
     elif role == 'admin':
         return redirect(url_for('admin.dashboard'))
 
+    return redirect(url_for('auth.login'))
+
+@auth_bp.route('/logout')
+def logout():
+    session.clear()
     return redirect(url_for('auth.login'))

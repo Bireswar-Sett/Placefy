@@ -1,11 +1,39 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard</title>
-</head>
-<body>
-    Admin
-</body>
-</html>
+{% extends "admin/base.html" %}
+
+{% block content %}
+
+<h3>Dashboard</h3>
+
+<div class="row mt-4">
+
+    <div class="col-md-3">
+        <div class="card p-3 text-center">
+            <h5>Companies</h5>
+            <h2>{{ stats.companyCount }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-3 text-center">
+            <h5>Students</h5>
+            <h2>{{ stats.studentCount }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-3 text-center">
+            <h5>Drives</h5>
+            <h2>{{ stats.driveCount }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-3 text-center">
+            <h5>Applications</h5>
+            <h2>{{ stats.applicationsCount }}</h2>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

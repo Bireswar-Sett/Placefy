@@ -1,14 +1,9 @@
 from flask import Blueprint, render_template, session, redirect, request, url_for, flash
-from .services import postDrive, getDrives, driveApplications, getDrive, cancelDriveService, getTentativeDrives
+from .services import postDrive, getDrives, cancelDriveService, getTentativeDrives
 from .services import updateProfile, getCompanyProfile, getShortlistedApplicationsService
 from .services import getApplicationDetailsService, updateApplicationStatusService, driveApplicationsService
 
 company_bp = Blueprint('company', __name__, url_prefix='/company', template_folder='templates')
-
-@company_bp.before_request
-def restrict_to_company():
-    if not session.get("user_id") or session.get("role") != "company":
-        return redirect(url_for('auth.login'))
 
 @company_bp.route('/dashboard', methods=['GET', 'POST'])
 def dashboard():

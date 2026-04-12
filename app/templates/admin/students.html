@@ -1,0 +1,21 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+
+<h3>Students</h3>
+
+<form method="GET" class="mb-3">
+    <input name="q" class="form-control" placeholder="Search students">
+</form>
+
+{% for s in students %}
+    <div class="card p-2 mb-2">
+        {{ s.name }}
+
+        <form method="POST" action="{{ url_for('admin.blacklistRoute', userID=s.ID) }}">
+            <button class="btn btn-danger btn-sm">Blacklist</button>
+        </form>
+    </div>
+{% endfor %}
+
+{% endblock %}

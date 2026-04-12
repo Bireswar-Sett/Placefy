@@ -1,0 +1,28 @@
+{% extends "company/base.html" %}
+
+{% block content %}
+
+<h3>{{ application.name }}</h3>
+
+<p>Dept: {{ application.dept }}</p>
+<p>CGPA: {{ application.cgpa }}</p>
+<p>Skills: {{ application.skills }}</p>
+
+{% if application.resumePath %}
+    <a href="{{ url_for('static', filename=application.resumePath) }}" target="_blank">
+        View Resume
+    </a>
+{% endif %}
+
+<hr>
+
+<form method="POST" action="{{ url_for('company.updateApplication', appID=application.ID) }}">
+    <select name="status" class="form-control mb-2">
+        <option value="accepted">Accept</option>
+        <option value="rejected">Reject</option>
+    </select>
+
+    <button class="btn btn-success">Update Status</button>
+</form>
+
+{% endblock %}

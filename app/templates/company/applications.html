@@ -1,0 +1,21 @@
+{% extends "company/base.html" %}
+
+{% block content %}
+
+<h3>Applications for {{ drive.driveName }}</h3>
+
+{% for a in applications %}
+<div class="card p-2 mb-2">
+
+    Application ID: {{ a.ID }} |
+    Student: {{ a.studentID }} |
+    Status: {{ a.status }}
+
+    <a href="{{ url_for('company.viewApplication', appID=a.ID) }}" class="btn btn-primary btn-sm">
+        View Profile
+    </a>
+
+</div>
+{% endfor %}
+
+{% endblock %}

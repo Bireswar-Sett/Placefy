@@ -1,0 +1,22 @@
+{% extends "company/base.html" %}
+
+{% block content %}
+
+<h3>Tentative Drives</h3>
+
+<h5>Pending</h5>
+{% for d in pendingDrives %}
+    <div class="card p-2 mb-2">{{ d.driveName }}</div>
+{% endfor %}
+
+<h5>Rejected</h5>
+{% for d in rejectedDrives %}
+    <div class="card p-2 mb-2">{{ d.driveName }}</div>
+{% endfor %}
+
+<h5>Cancelled</h5>
+{% for d in cancelledDrives %}
+    <div class="card p-2 mb-2">{{ d.driveName }}</div>
+{% endfor %}
+
+{% endblock %}

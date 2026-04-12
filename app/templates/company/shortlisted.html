@@ -1,0 +1,17 @@
+{% extends "company/base.html" %}
+
+{% block content %}
+
+<h3>Shortlisted Candidates</h3>
+
+{% for a in applications %}
+<div class="card p-2 mb-2">
+    {{ a.name }} | CGPA: {{ a.cgpa }}
+
+    <a href="{{ url_for('static', filename=a.resumePath) }}" target="_blank">
+        Resume
+    </a>
+</div>
+{% endfor %}
+
+{% endblock %}

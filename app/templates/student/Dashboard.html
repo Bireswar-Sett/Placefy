@@ -1,11 +1,29 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Dashboard</title>
-</head>
-<body>
-    Student
-</body>
-</html>
+{% extends "student/base.html" %}
+
+{% block content %}
+
+<h3>Available Drives</h3>
+
+<form method="GET" class="mb-3">
+    <input name="q" value="{{ q }}" class="form-control" placeholder="Search drives">
+</form>
+
+{% for d in drives %}
+<div class="card p-2 mb-2">
+
+    <b>{{ d.companyName }}</b><br>
+    {{ d.driveName }}
+
+    <a href="{{ url_for('student.viewDrive', driveID=d.ID) }}" 
+       class="btn btn-primary btn-sm mt-2">
+        View Details
+    </a>
+
+</div>
+{% endfor %}
+
+{% if not drives %}
+<p>No drives available</p>
+{% endif %}
+
+{% endblock %}

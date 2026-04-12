@@ -1,0 +1,43 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+
+<h3>Drives</h3>
+
+<h5>Pending</h5>
+{% for d in pendingDrives %}
+    <div class="card p-2 mb-2">
+        {{ d.driveName }}
+
+        <form method="POST" action="{{ url_for('admin.approveDrive', driveID=d.ID) }}">
+            <button class="btn btn-success btn-sm">Approve</button>
+        </form>
+
+        <form method="POST" action="{{ url_for('admin.rejectDrive', driveID=d.ID) }}">
+            <button class="btn btn-danger btn-sm">Reject</button>
+        </form>
+    </div>
+{% endfor %}
+
+<hr>
+
+<h5>Current</h5>
+{% for d in currentDrives %}
+    <div class="card p-2 mb-2">{{ d.driveName }}</div>
+{% endfor %}
+
+<hr>
+
+<h5>Past</h5>
+{% for d in pastDrives %}
+    <div class="card p-2 mb-2">{{ d.driveName }}</div>
+{% endfor %}
+
+<hr>
+
+<h5>Cancelled</h5>
+{% for d in cancelledDrives %}
+    <div class="card p-2 mb-2">{{ d.driveName }}</div>
+{% endfor %}
+
+{% endblock %}

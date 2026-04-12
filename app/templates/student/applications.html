@@ -1,0 +1,28 @@
+{% extends "student/base.html" %}
+
+{% block content %}
+
+<h3>My Applications</h3>
+
+{% for a in applications %}
+<div class="card p-2 mb-2">
+
+    <b>{{ a.companyName }}</b><br>
+    {{ a.driveName }} - {{ a.jobTitle }}
+
+    {% if a.status == 'accepted' %}
+        <p class="text-success">Accepted</p>
+    {% elif a.status == 'rejected' %}
+        <p class="text-danger">Rejected</p>
+    {% else %}
+        <p class="text-secondary">Waiting</p>
+    {% endif %}
+
+</div>
+{% endfor %}
+
+{% if not applications %}
+<p>No applications yet</p>
+{% endif %}
+
+{% endblock %}

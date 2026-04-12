@@ -1,11 +1,49 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Company Dashboard</title>
-</head>
-<body>
-    Company
-</body>
-</html>
+{% extends "company/base.html" %}
+
+{% block content %}
+
+<h3>Create Drive</h3>
+
+<form method="POST" action="{{ url_for('company.createDrive') }}">
+    <input name="driveName" class="form-control mb-2" placeholder="Drive Name">
+    <input name="jobTitle" class="form-control mb-2" placeholder="Job Title">
+    <textarea name="jobDescription" class="form-control mb-2" placeholder="Description"></textarea>
+    <input name="eligibility" class="form-control mb-2" placeholder="Eligibility">
+    <input name="salaryRange" class="form-control mb-2" placeholder="Salary">
+    <input name="jobLocation" class="form-control mb-2" placeholder="Location">
+    <input type="date" name="deadline" class="form-control mb-2">
+
+    <button class="btn btn-primary">Create</button>
+</form>
+
+<hr>
+
+<h4>Active Drives</h4>
+
+{% for d in activeDrives %}
+<div class="card p-2 mb-2">
+    {{ d.driveName }}
+
+    <a href="{{ url_for('company.getDriveApplications', driveID=d.ID) }}" class="btn btn-sm btn-info">
+        Review Applications
+    </a>
+
+    <a href="{{ url_for('company.shortlisted', driveID=d.ID) }}" class="btn btn-sm btn-secondary">
+        Shortlisted
+    </a>
+
+    <form method="POST" action="{{ url_for('company.cancel', driveID=d.ID) }}">
+        <button class="btn btn-danger btn-sm">Cancel</button>
+    </form>
+</div>
+{% endfor %}
+
+<h4>Past Drives</h4>
+
+{% for d in pastDrives %}
+<div class="card p-2 mb-2">
+    {{ d.driveName }}
+</div>
+{% endfor %}
+
+{% endblock %}

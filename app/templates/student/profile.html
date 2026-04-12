@@ -1,0 +1,28 @@
+{% extends "student/base.html" %}
+
+{% block content %}
+
+<h3>Profile</h3>
+
+<form method="POST" enctype="multipart/form-data">
+
+    <input name="name" value="{{ student.name }}" class="form-control mb-2" required>
+    <input name="dept" value="{{ student.dept }}" class="form-control mb-2">
+    <input name="phone" value="{{ student.phone }}" class="form-control mb-2">
+    <input name="cgpa" value="{{ student.cgpa }}" class="form-control mb-2">
+
+    <textarea name="skills" class="form-control mb-2">{{ student.skills }}</textarea>
+
+    <input type="file" name="resume" class="form-control mb-2">
+
+    {% if student.resumePath %}
+        <a href="{{ url_for('static', filename=student.resumePath) }}" target="_blank">
+            View Current Resume
+        </a>
+    {% endif %}
+
+    <button class="btn btn-primary mt-2">Update</button>
+
+</form>
+
+{% endblock %}

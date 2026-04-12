@@ -1,0 +1,37 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+
+<h3>Companies</h3>
+
+<form method="GET" class="mb-3">
+    <input name="q" class="form-control" placeholder="Search companies">
+</form>
+
+<h5>Pending</h5>
+
+{% for c in notVerifiedCompanyList %}
+    <div class="card p-2 mb-2">
+        {{ c.name }}
+
+        <form method="POST" action="{{ url_for('admin.rejectCompany', company_id=c.ID) }}">
+            <button class="btn btn-success btn-sm">Approve</button>
+        </form>
+
+        <form method="POST" action="{{ url_for('admin.verifyCompany', company_id=c.ID) }}">
+            <button class="btn btn-danger btn-sm">Reject</button>
+        </form>
+    </div>
+{% endfor %}
+
+<hr>
+
+<h5>Verified</h5>
+
+{% for c in verifiedCompanyList %}
+    <div class="card p-2 mb-2">
+        {{ c.name }}
+    </div>
+{% endfor %}
+
+{% endblock %}

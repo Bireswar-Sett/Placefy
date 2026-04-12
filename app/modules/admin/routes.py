@@ -3,11 +3,6 @@ from .services import getCount, getCompanyList, verify, getStudentList, blacklis
 
 admin_bp = Blueprint('admin', __name__, url_prefix='/admin', template_folder='templates')
 
-@admin_bp.before_request
-def restrict_to_admin():
-    if session.get("role") != "admin":
-        return redirect(url_for('auth.login'))
-
 @admin_bp.route('/dashboard')
 def dashboard():
     companyCount, studentCount, driveCount, applicationsCount = getCount()
@@ -31,7 +26,7 @@ def companies():
 
 @admin_bp.route('/companies/<int:company_id>/verify', methods = ['POST'])
 def rejectCompany(company_id):
-    error = verify(company_id, 1)
+    error = verify(company_id, -1)
     
     if error:
         flash("Something went wrong")
@@ -42,7 +37,7 @@ def rejectCompany(company_id):
 
 @admin_bp.route('/companies/<int:company_id>/reject', methods = ['POST'])
 def verifyCompany(company_id):
-    error = verify(company_id, -1)
+    error = verify(company_id, 1)
     
     if error:
         flash("Something went wrong")

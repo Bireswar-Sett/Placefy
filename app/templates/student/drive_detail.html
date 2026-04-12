@@ -1,0 +1,17 @@
+{% extends "student/base.html" %}
+
+{% block content %}
+
+<h3>{{ drive.companyName }}</h3>
+
+<p><b>Role:</b> {{ drive.jobTitle }}</p>
+<p><b>Description:</b> {{ drive.jobDescription }}</p>
+<p><b>Eligibility:</b> {{ drive.eligibility }}</p>
+<p><b>Salary:</b> {{ drive.salaryRange }}</p>
+<p><b>Location:</b> {{ drive.jobLocation }}</p>
+
+<form method="POST" action="{{ url_for('student.apply', driveID=drive.ID) }}">
+    <button class="btn btn-success">Apply</button>
+</form>
+
+{% endblock %}

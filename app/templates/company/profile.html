@@ -1,0 +1,15 @@
+{% extends "company/base.html" %}
+
+{% block content %}
+
+<h3>Company Profile</h3>
+
+<form method="POST">
+    <input name="name" value="{{ company.name }}" class="form-control mb-2">
+    <input name="website" value="{{ company.website }}" class="form-control mb-2">
+    <textarea name="description" class="form-control mb-2">{{ company.description }}</textarea>
+
+    <button class="btn btn-primary">Update</button>
+</form>
+
+{% endblock %}

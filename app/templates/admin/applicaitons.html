@@ -1,0 +1,15 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+
+<h3>Applications</h3>
+
+{% for a in applicationsList %}
+    <div class="card p-2 mb-2">
+        Student: {{ a.studentID }} |
+        Drive: {{ a.driveID }} |
+        Status: {{ a.status }}
+    </div>
+{% endfor %}
+
+{% endblock %}
