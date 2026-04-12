@@ -1,7 +1,12 @@
-from flask import Blueprint, render_template, request, redirect, url_for, flash
+from flask import Blueprint, render_template, request, redirect, url_for, flash, session
 from .services import getCount, getCompanyList, verify, getStudentList, blacklistUser, getDrives, setApproval, getApplications
 
 admin_bp = Blueprint('admin', __name__, url_prefix='/admin', template_folder='templates')
+
+@admin_bp.before_request
+def restrict_to_admin():
+    if session.get("role") != "admin":
+        return redirect(url_for('auth.login'))
 
 @admin_bp.route('/dashboard')
 def dashboard():

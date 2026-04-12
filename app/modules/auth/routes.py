@@ -1,5 +1,5 @@
 from flask import Blueprint, request, redirect, url_for, session, render_template
-from .service import login_user, register_student, register_company
+from .services import login_user, register_student, register_company
 from .validators import validate_login, validate_register
 auth_bp = Blueprint('auth', __name__, url_prefix='/auth', template_folder='templates')
 

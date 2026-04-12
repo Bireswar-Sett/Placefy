@@ -3,7 +3,7 @@ from .queries import getCompanyCount, getStudentCount, getDriveCount, getApplica
 from .queries import getVerifiedCompanies, getNotVerifiedCompanies, verifyComp
 from .queries import getStudents
 from .queries import blacklist
-from .queries import drives, isApprovedDrive, setDriveApproval
+from .queries import getActiveDrives, getExpiredDrives, getCancelledDrives, isApprovedDrive, setDriveApproval
 from .queries import Applications
 
 def getCount():
@@ -36,6 +36,7 @@ def getStudentList(q=None):
     studentList = getStudents(db, q)
     return studentList
 
+#change all drive statuses
 def blacklistUser(id):
     db = get_db()
     try:
@@ -48,9 +49,11 @@ def blacklistUser(id):
 
 def getDrives():
     db = get_db()
-    pastDrives = drives(db, status='expired')
-    currentDrives = drives(db)
-    cancelledDrives = drives(db, status='cancelled')
+
+    currentDrives = getActiveDrives(db)
+    pastDrives = getExpiredDrives(db)
+    cancelledDrives = getCancelledDrives(db)
+
     pendingDrives = isApprovedDrive(db, isApproved=0)
     rejectedDrives = isApprovedDrive(db, isApproved=-1)
     return pastDrives, currentDrives, cancelledDrives, pendingDrives, rejectedDrives

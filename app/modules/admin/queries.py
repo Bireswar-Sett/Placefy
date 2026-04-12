@@ -79,11 +79,27 @@ def blacklist(db, id):
         'update users set blacklist = 1 where ID = ?', (id,)
     )
 
-def drives(db, status = 'active'):
-    drivesList = db.execute(
-        'select * from jobPosting where status = ? and isApproved = 1', (status,)
+def getActiveDrives(db):
+    return db.execute('''
+        select *
+        from jobPosting
+        where isApproved = 1
+        and deadline >= DATE('now') and status is NULL
+    ''').fetchall()
+
+
+def getExpiredDrives(db):
+    return db.execute('''
+        select *
+        from jobPosting
+        where isApproved = 1
+        and deadline < DATE('now') and status is NULL
+    ''').fetchall()
+
+def getCancelledDrives(db):
+    return db.execute(
+        "select * from jobPosting where status = 'cancelled'"
     ).fetchall()
-    return drivesList
 
 def isApprovedDrive(db, isApproved = 0):
     isApprovedDriveList = db.execute(
