@@ -57,7 +57,7 @@ def getNotVerifiedCompanies(db, q=None):
 
 def verifyComp(db, id, isVerified):
     db.execute(
-        'update users set isVerified = ? where ID = ?', (isVerified, id)
+        'update users set isVerified = ? where ID = ?', (isVerified, int(id))
         )
     
 def getStudents(db, q = None):
@@ -78,7 +78,7 @@ def getStudents(db, q = None):
 
 def blacklist(db, id):
     db.execute(
-        'update users set blacklist = 1 where ID = ?', (id,)
+        'update users set blacklist = 1 where ID = ?', (int(id),)
     )
 
 def getActiveDrives(db):
@@ -111,7 +111,7 @@ def isApprovedDrive(db, isApproved = 0):
 
 def setDriveApproval(db, driveID, isApproved):
     db.execute(
-        'update jobPosting set isApproved = ? where ID = ?', (isApproved, driveID)
+        'update jobPosting set isApproved = ? where ID = ?', (isApproved, int(driveID))
     )
 
 def Applications(db):

@@ -29,22 +29,22 @@ def getDriveDetails(db, driveID):
         where j.ID = ?
         and j.isApproved = 1
         and j.status IS NULL
-    ''', (driveID,)).fetchone()
+    ''', (int(driveID),)).fetchone()
 
 def applyToDrive(db, studentID, driveID):
     db.execute('''
         insert into applications (studentID, driveID)
         values (?, ?)
-    ''', (studentID, driveID))
+    ''', (int(studentID), int(driveID)))
 
 def getDriveDeadline(db, driveID):
     return db.execute(
-        'select deadline from jobPosting where ID = ?', (driveID,)
+        'select deadline from jobPosting where ID = ?', (int(driveID),)
     ).fetchone()
 
 def getStudentByID(db, studentID):
     return db.execute(
-        'select * from students where ID = ?', (studentID,)
+        'select * from students where ID = ?', (int(studentID),)
     ).fetchone()
 
 def updateStudentProfile(db, studentID, name, dept, phone, skills, cgpa, resumePath):
@@ -52,7 +52,7 @@ def updateStudentProfile(db, studentID, name, dept, phone, skills, cgpa, resumeP
         update students
         set name = ?, dept = ?, phone = ?, skills = ?, cgpa = ?, resumePath = ?
         where ID = ?
-    ''', (name, dept, phone, skills, cgpa, resumePath, studentID))
+    ''', (name, dept, phone, skills, cgpa, resumePath, int(studentID)))
 
 def getAppliedJobs(db, studentID):
     return db.execute('''
@@ -65,4 +65,4 @@ def getAppliedJobs(db, studentID):
         join jobPosting j on a.driveID = j.ID
         join company c on j.companyID = c.ID
         where a.studentID = ?
-    ''', (studentID,)).fetchall()
+    ''', (int(studentID),)).fetchall()

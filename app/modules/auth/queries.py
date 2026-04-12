@@ -11,10 +11,10 @@ def create_user(db, email, password, role, isVerified):
 
 def create_student(db, ID, name):
     db.execute(
-        'insert into students (ID, name) values (?, ?)', (ID, name)
+        'insert into students (ID, name) values (?, ?)', (int(ID), name)
     )
 
 def create_company(db, ID, name, website):
     db.execute(
-        'insert into company (ID, name, website) values (?, ?, ?)', (ID, name, website)
+        'insert into company (ID, name, website) values (?, ?, ?)', (int(ID), name, website)
     )

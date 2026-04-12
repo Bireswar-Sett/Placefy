@@ -31,12 +31,12 @@ def drvApplications(db, driveID):
         select *
         from applications
         where driveID = ?
-    ''', (driveID)).fetchall()
+    ''', (int(driveID),)).fetchall()
     return applications
 
 def getDriveByID(db, driveID):
     drive = db.execute(
-        'select * from jobPosting where ID = ?', (driveID,)
+        'select * from jobPosting where ID = ?', (int(driveID),)
     ).fetchone()
 
     return drive
@@ -55,7 +55,7 @@ def cancelDrive(db, driveID, companyID):
         set status = 'cancelled'
         where ID = ?
         and companyID = ?
-    ''', (driveID, companyID))
+    ''', (int(driveID), int(companyID)))
 
 def getPendingDrives(db, companyID):
     return db.execute('''
@@ -95,14 +95,14 @@ def getApplicationDetails(db, appID):
         join students s on a.studentID = s.ID
         join jobPosting j on a.driveID = j.ID
         where a.ID = ?
-    ''', (appID,)).fetchone()
+    ''', (int(appID),)).fetchone()
 
 def updateApplicationStatus(db, appID, status):
     db.execute('''
         update applications
         set status = ?
         where ID = ?
-    ''', (status, appID))
+    ''', (status, int(appID)))
 
 def getShortlistedApplications(db, driveID):
     return db.execute('''
@@ -111,4 +111,4 @@ def getShortlistedApplications(db, driveID):
         join students s on a.studentID = s.ID
         where a.driveID = ?
         and a.status = 'accepted'
-    ''', (driveID,)).fetchall()
+    ''', (int(driveID),)).fetchall()

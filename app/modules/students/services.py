@@ -52,6 +52,7 @@ def updateStudentProfileService(studentID, name, dept, phone, skills, cgpa, file
         filename = f"{studentID}_resume.{ext}"
 
         save_path = os.path.join('static/resumes', filename)
+        os.makedirs(os.path.dirname(save_path), exist_ok=True)
         file.save(save_path)
 
         resumePath = f"resumes/{filename}"

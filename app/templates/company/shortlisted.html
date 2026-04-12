@@ -8,9 +8,13 @@
 <div class="card p-2 mb-2">
     {{ a.name }} | CGPA: {{ a.cgpa }}
 
+    {% if a.resumePath %}
     <a href="{{ url_for('static', filename=a.resumePath) }}" target="_blank">
         Resume
     </a>
+    {% else %}
+    <span class="text-muted">No resume uploaded</span>
+    {% endif %}
 </div>
 {% endfor %}
 

@@ -12,6 +12,8 @@
     <a href="{{ url_for('static', filename=application.resumePath) }}" target="_blank">
         View Resume
     </a>
+{% else %}
+    <p class="text-muted">No resume has been uploaded</p>
 {% endif %}
 
 <hr>
