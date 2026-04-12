@@ -5,6 +5,11 @@ from .services import getAppliedJobsService
 
 student_bp = Blueprint('student', __name__, url_prefix='/student', template_folder='templates')
 
+@student_bp.before_request
+def restrict_to_student():
+    if not session.get("user_id") or session.get("role") != "student":
+        return redirect(url_for('auth.login'))
+    
 @student_bp.route('/dashboard')
 def dashboard():
     q = request.args.get('q', '').strip()
