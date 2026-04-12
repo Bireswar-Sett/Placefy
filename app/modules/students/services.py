@@ -18,7 +18,11 @@ def applyService(studentID, driveID):
 
     drive = getDriveDeadline(db, driveID)
 
-    if not drive or drive['deadline'] < date.today():
+    if not drive:
+        return "Drive not found"
+
+    deadline_date = date.fromisoformat(drive['deadline'])
+    if deadline_date < date.today():
         return "Drive closed"
 
     try:

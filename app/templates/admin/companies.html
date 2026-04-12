@@ -2,36 +2,95 @@
 
 {% block content %}
 
-<h3>Companies</h3>
+<h3 class="mb-4">Companies</h3>
 
-<form method="GET" class="mb-3">
+<form method="GET" class="mb-4">
     <input name="q" class="form-control" placeholder="Search companies">
 </form>
 
 <h5>Pending</h5>
 
 {% for c in notVerifiedCompanyList %}
-    <div class="card p-2 mb-2">
-        {{ c.name }}
+<div class="card p-3 mb-3 shadow-sm">
 
-        <form method="POST" action="{{ url_for('admin.rejectCompany', company_id=c.ID) }}">
-            <button class="btn btn-success btn-sm">Approve</button>
-        </form>
+    <div class="d-flex justify-content-between align-items-center">
 
-        <form method="POST" action="{{ url_for('admin.verifyCompany', company_id=c.ID) }}">
-            <button class="btn btn-danger btn-sm">Reject</button>
-        </form>
+        <div>
+            <b>{{ c.name }}</b>
+            <span class="badge bg-warning text-dark ms-2">Pending</span>
+        </div>
+
+        <div class="d-flex gap-2">
+
+            <form method="POST" action="{{ url_for('admin.verifyCompany', company_id=c.ID) }}">
+                <button class="btn btn-success btn-sm">Approve</button>
+            </form>
+
+            <form method="POST" action="{{ url_for('admin.rejectCompany', company_id=c.ID) }}">
+                <button class="btn btn-danger btn-sm">Reject</button>
+            </form>
+
+        </div>
+
     </div>
+
+</div>
 {% endfor %}
+
+{% if not notVerifiedCompanyList %}
+<p class="text-muted">No pending companies</p>
+{% endif %}
 
 <hr>
 
 <h5>Verified</h5>
 
 {% for c in verifiedCompanyList %}
-    <div class="card p-2 mb-2">
-        {{ c.name }}
+<div class="card p-3 mb-3 shadow-sm">
+
+    <div class="d-flex justify-content-between align-items-center">
+
+        <div>
+            <b>{{ c.name }}</b>
+            <span class="badge bg-success ms-2">Verified</span>
+        </div>
+
+        <div>
+            <form method="POST" action="{{ url_for('admin.blacklistRoute', userID=c.ID) }}">
+                <button class="btn btn-warning btn-sm">Blacklist</button>
+            </form>
+        </div>
+
     </div>
+
+</div>
 {% endfor %}
+
+{% if not verifiedCompanyList %}
+<p class="text-muted">No verified companies</p>
+{% endif %}
+
+<hr>
+
+<h5>Blacklisted</h5>
+
+{% for c in blacklisted %}
+<div class="card p-3 mb-3 shadow-sm border-danger">
+
+    <div class="d-flex justify-content-between align-items-center">
+
+        <div>
+            <b>{{ c.name }}</b>
+            <span class="badge bg-danger ms-2">Blacklisted</span>
+        </div>
+
+    </div>
+
+</div>
+{% endfor %}
+
+{% if not blacklisted %}
+<p class="text-muted">No blacklisted companies</p>
+{% endif %}
 
 {% endblock %}

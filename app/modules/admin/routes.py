@@ -24,14 +24,15 @@ def dashboard():
 def companies():
     q = request.args.get('q', '').strip()
 
-    notVerifiedCompanyList, verifiedCompanyList = getCompanyList(q)
+    notVerifiedCompanyList, verifiedCompanyList, blacklisted = getCompanyList(q)
     return render_template('admin/companies.html', 
                            notVerifiedCompanyList = notVerifiedCompanyList, 
-                           verifiedCompanyList = verifiedCompanyList)
+                           verifiedCompanyList = verifiedCompanyList,
+                           blacklisted = blacklisted)
 
 @admin_bp.route('/companies/<int:company_id>/verify', methods = ['POST'])
-def rejectCompany(company_id):
-    error = verify(company_id, -1)
+def verifyCompany(company_id):
+    error = verify(company_id, 1)
     
     if error:
         flash("Something went wrong")
@@ -41,8 +42,8 @@ def rejectCompany(company_id):
     return redirect(url_for('admin.companies'))
 
 @admin_bp.route('/companies/<int:company_id>/reject', methods = ['POST'])
-def verifyCompany(company_id):
-    error = verify(company_id, 1)
+def rejectCompany(company_id):
+    error = verify(company_id, -1)
     
     if error:
         flash("Something went wrong")
@@ -66,10 +67,10 @@ def blacklistRoute(userID):
 
     if error:
         flash("Something went wrong")
-        return redirect(url_for('admin.companies'))
+        return redirect(url_for('admin.dashboard'))
     
     flash('User blacklisted')
-    return redirect(url_for('admin.companies'))
+    return redirect(url_for('admin.dashboard'))
 
 @admin_bp.route('/drive')
 def drives():
@@ -103,5 +104,5 @@ def rejectDrive(driveID):
 @admin_bp.route('/applications')
 def applications():
     applicationsList = getApplications()
-    return render_template('admin/applicaitons.html',
+    return render_template('admin/applications.html',
                            applicationsList = applicationsList)

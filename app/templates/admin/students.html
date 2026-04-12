@@ -2,20 +2,58 @@
 
 {% block content %}
 
-<h3>Students</h3>
+<h3 class="mb-4">Students</h3>
 
-<form method="GET" class="mb-3">
+<form method="GET" class="mb-4">
     <input name="q" class="form-control" placeholder="Search students">
 </form>
 
-{% for s in students %}
-    <div class="card p-2 mb-2">
-        {{ s.name }}
+<h5>Active Students</h5>
 
-        <form method="POST" action="{{ url_for('admin.blacklistRoute', userID=s.ID) }}">
-            <button class="btn btn-danger btn-sm">Blacklist</button>
-        </form>
+{% for s in students if s.blacklist == 0 %}
+<div class="card p-3 mb-3">
+
+    <div class="d-flex justify-content-between align-items-center">
+
+        <div>
+            <b>{{ s.name }}</b>
+        </div>
+
+        <div>
+            <form method="POST" action="{{ url_for('admin.blacklistRoute', userID=s.ID) }}">
+                <button class="btn btn-danger btn-sm">Blacklist</button>
+            </form>
+        </div>
+
     </div>
+
+</div>
 {% endfor %}
+
+{% if not students or students | selectattr('blacklist', 'equalto', 0) | list | length == 0 %}
+<p class="text-muted">No active students</p>
+{% endif %}
+
+<hr>
+
+<h5>Blacklisted Students</h5>
+
+{% for s in students if s.blacklist == 1 %}
+<div class="card p-3 mb-3 border-danger">
+
+    <div class="d-flex justify-content-between align-items-center">
+
+        <div>
+            <b>{{ s.name }}</b>
+            <span class="text-danger ms-2">(Blacklisted)</span>
+        </div>
+    </div>
+
+</div>
+{% endfor %}
+
+{% if not students or students | selectattr('blacklist', 'equalto', 1) | list | length == 0 %}
+<p class="text-muted">No blacklisted students</p>
+{% endif %}
 
 {% endblock %}

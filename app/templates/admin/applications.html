@@ -1,0 +1,38 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+
+<h3 class="mb-4">Applications</h3>
+
+{% for a in applicationsList %}
+<div class="card p-3 mb-3 shadow-sm">
+
+    <div class="d-flex justify-content-between align-items-center">
+
+        <!-- Info -->
+        <div>
+            <b>Student:</b> {{ a.studentID }} <br>
+            <b>Drive:</b> {{ a.driveID }}
+        </div>
+
+        <!-- Status -->
+        <div>
+            {% if a.status == 'accepted' %}
+                <span class="badge bg-success">Accepted</span>
+            {% elif a.status == 'rejected' %}
+                <span class="badge bg-danger">Rejected</span>
+            {% else %}
+                <span class="badge bg-secondary">Waiting</span>
+            {% endif %}
+        </div>
+
+    </div>
+
+</div>
+{% endfor %}
+
+{% if not applicationsList %}
+<p class="text-muted">No applications found</p>
+{% endif %}
+
+{% endblock %}

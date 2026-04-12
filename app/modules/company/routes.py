@@ -32,38 +32,37 @@ def getDriveApplications(driveID):
                            applications=applications,
                            drive=drive)
 
-@company_bp.route('/createDrive', methods=['POST'])
+@company_bp.route('/createDrive', methods=['GET', 'POST'])
 def createDrive():
     companyID = session.get('user_id')
 
-    if not companyID:
-        return redirect(url_for('auth.login'))
+    if request.method == 'POST':
+        driveName = request.form.get('driveName')
+        jobTitle = request.form.get('jobTitle')
+        jobDescription = request.form.get('jobDescription')
+        eligibility = request.form.get('eligibility')
+        salaryRange = request.form.get('salaryRange')
+        jobLocation = request.form.get('jobLocation')
+        deadline = request.form.get('deadline')
 
-    driveName = request.form.get('driveName')
-    jobTitle = request.form.get('jobTitle')
-    jobDescription = request.form.get('jobDescription')
-    eligibility = request.form.get('eligibility')
-    salaryRange = request.form.get('salaryRange')
-    jobLocation = request.form.get('jobLocation')
-    deadline = request.form.get('deadline')
+        error = postDrive(
+            companyID,
+            driveName,
+            jobTitle,
+            jobDescription,
+            eligibility,
+            salaryRange,
+            jobLocation,
+            deadline
+        )
 
-    error = postDrive(
-        companyID,
-        driveName,
-        jobTitle,
-        jobDescription,
-        eligibility,
-        salaryRange,
-        jobLocation,
-        deadline
-    )
+        if error:
+            flash(error, 'error')
+        else:
+            flash('Drive created successfully', 'success')
+            return redirect(url_for('company.dashboard'))
 
-    if error:
-        flash(error, 'error')
-        return redirect(url_for('company.dashboard'))
-
-    flash('Drive created successfully', 'success')
-    return redirect(url_for('company.dashboard'))
+    return render_template('company/create_drive.html')
 
 @company_bp.route('/drive/<int:driveID>/cancel', methods=['POST'])
 def cancel(driveID):

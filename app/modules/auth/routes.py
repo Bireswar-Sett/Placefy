@@ -22,7 +22,7 @@ def studentRegister():
         session['user_id'] = student['ID']
         session['role'] = student['role']
 
-        return redirect(url_for('dashboard'))
+        return redirect(url_for('auth.dashboard'))
 
     return render_template('auth/studentRegister.html', error= None)
 
@@ -52,7 +52,7 @@ def companyRegister():
         session['user_id'] = company['ID']
         session['role'] = company['role']
 
-        return redirect(url_for('dashboard'))
+        return redirect(url_for('auth.dashboard'))
         
 
     return render_template('auth/companyRegister.html', error= None)

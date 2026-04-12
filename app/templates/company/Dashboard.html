@@ -2,48 +2,68 @@
 
 {% block content %}
 
-<h3>Create Drive</h3>
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h3 class="mb-0">Dashboard</h3>
 
-<form method="POST" action="{{ url_for('company.createDrive') }}">
-    <input name="driveName" class="form-control mb-2" placeholder="Drive Name">
-    <input name="jobTitle" class="form-control mb-2" placeholder="Job Title">
-    <textarea name="jobDescription" class="form-control mb-2" placeholder="Description"></textarea>
-    <input name="eligibility" class="form-control mb-2" placeholder="Eligibility">
-    <input name="salaryRange" class="form-control mb-2" placeholder="Salary">
-    <input name="jobLocation" class="form-control mb-2" placeholder="Location">
-    <input type="date" name="deadline" class="form-control mb-2">
-
-    <button class="btn btn-primary">Create</button>
-</form>
+    <a href="{{ url_for('company.createDrive') }}" class="btn btn-primary">
+        + Create Drive
+    </a>
+</div>
 
 <hr>
 
 <h4>Active Drives</h4>
 
+<div class="row">
 {% for d in activeDrives %}
-<div class="card p-2 mb-2">
-    {{ d.driveName }}
+    <div class="col-md-6 col-lg-4">
+        <div class="card p-3 mb-3 shadow-sm">
 
-    <a href="{{ url_for('company.getDriveApplications', driveID=d.ID) }}" class="btn btn-sm btn-info">
-        Review Applications
-    </a>
+            <b>{{ d.driveName }}</b>
 
-    <a href="{{ url_for('company.shortlisted', driveID=d.ID) }}" class="btn btn-sm btn-secondary">
-        Shortlisted
-    </a>
+            <div class="mt-2 d-flex flex-wrap gap-2">
 
-    <form method="POST" action="{{ url_for('company.cancel', driveID=d.ID) }}">
-        <button class="btn btn-danger btn-sm">Cancel</button>
-    </form>
-</div>
+                <a href="{{ url_for('company.getDriveApplications', driveID=d.ID) }}" 
+                   class="btn btn-info btn-sm">
+                    Review
+                </a>
+
+                <a href="{{ url_for('company.shortlisted', driveID=d.ID) }}" 
+                   class="btn btn-secondary btn-sm">
+                    Shortlisted
+                </a>
+
+                <form method="POST" action="{{ url_for('company.cancel', driveID=d.ID) }}">
+                    <button class="btn btn-danger btn-sm">Cancel</button>
+                </form>
+
+            </div>
+
+        </div>
+    </div>
 {% endfor %}
+</div>
+
+{% if not activeDrives %}
+<p class="text-muted">No active drives</p>
+{% endif %}
+
+<hr>
 
 <h4>Past Drives</h4>
 
+<div class="row">
 {% for d in pastDrives %}
-<div class="card p-2 mb-2">
-    {{ d.driveName }}
-</div>
+    <div class="col-md-6 col-lg-4">
+        <div class="card p-2 mb-3">
+            {{ d.driveName }}
+        </div>
+    </div>
 {% endfor %}
+</div>
+
+{% if not pastDrives %}
+<p class="text-muted">No past drives</p>
+{% endif %}
 
 {% endblock %}

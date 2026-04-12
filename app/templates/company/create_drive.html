@@ -1,0 +1,46 @@
+{% extends "company/base.html" %}
+
+{% block content %}
+
+<div class="col-md-6 mx-auto">
+
+<div class="card p-4 shadow">
+
+<h3>Create Drive</h3>
+
+<form method="POST">
+
+<input name="driveName" class="form-control mb-2"
+       placeholder="Drive Name (e.g. Company Hiring 2026)">
+
+<input name="jobTitle" class="form-control mb-2"
+       placeholder="Job Title (e.g. SDE)">
+
+<textarea name="jobDescription" class="form-control mb-2"
+          placeholder="Job Description"></textarea>
+
+<input name="eligibility" class="form-control mb-2"
+       placeholder="Eligibility (e.g. CGPA > 7)">
+
+<input name="salaryRange" class="form-control mb-2"
+       placeholder="Salary Range (e.g. 8-12 LPA)">
+
+<input name="jobLocation" class="form-control mb-2"
+       placeholder="Location (e.g. Bangalore)">
+
+<input type="date" name="deadline" class="form-control mb-2">
+
+<small class="text-muted">
+New drives will appear in Tentative until approved.
+</small>
+
+<button class="btn btn-success w-100 mt-3">
+    Create Drive
+</button>
+
+</form>
+
+</div>
+</div>
+
+{% endblock %}

@@ -10,7 +10,7 @@ from app.modules.students.routes import student_bp
 def create_app():
     app = Flask(__name__)
 
-    app.config['SECRET_KEY'] = 'dev'
+    app.config['SECRET_KEY'] = 'HGJVyukj&^&vvk75crhkm78o7bb87rk7v8cmxK776HGku6'
 
     app.teardown_appcontext(close_connection)
 

@@ -26,9 +26,10 @@ def getVerifiedCompanies(db, q=None):
     query = '''
         select c.*
         from company c
-        join users u on c.ID = U.ID
+        join users u on c.ID = u.ID
         where u.role = 'company'
         and isVerified = 1
+        and blacklist = 0
     '''
     params = []
     #For more filters later on if time permits
@@ -42,7 +43,7 @@ def getNotVerifiedCompanies(db, q=None):
     query = '''
         select c.*
         from company c
-        join users u on c.ID = U.ID
+        join users u on c.ID = u.ID
         where u.role = 'company'
         and u.isVerified in (0, -1)
     '''
@@ -63,6 +64,7 @@ def getStudents(db, q = None):
     query = '''
         select *
         from students s
+        join users u on s.ID = u.ID
         '''
     
     params = []
@@ -115,4 +117,14 @@ def setDriveApproval(db, driveID, isApproved):
 def Applications(db):
     return db.execute(
         'select * from applications'
+    ).fetchall()
+
+def getBlacklistedCompanies(db):
+    return db.execute(
+        '''
+        select c.*
+        from company c
+        join users u on c.ID = u.ID
+        where u.blacklist = 1
+        '''
     ).fetchall()

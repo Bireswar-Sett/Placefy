@@ -2,27 +2,58 @@
 
 {% block content %}
 
-<h3>Profile</h3>
+<div class="col-md-6 mx-auto">
+
+<div class="card p-4 shadow">
+
+<h3 class="mb-3">Profile</h3>
 
 <form method="POST" enctype="multipart/form-data">
 
-    <input name="name" value="{{ student.name }}" class="form-control mb-2" required>
-    <input name="dept" value="{{ student.dept }}" class="form-control mb-2">
-    <input name="phone" value="{{ student.phone }}" class="form-control mb-2">
-    <input name="cgpa" value="{{ student.cgpa }}" class="form-control mb-2">
+<label>Name</label>
+<input name="name" value="{{ student.name }}" 
+       placeholder="Enter your full name"
+       class="form-control mb-3" required>
 
-    <textarea name="skills" class="form-control mb-2">{{ student.skills }}</textarea>
+<label>Department</label>
+<input name="dept" value="{{ student.dept or '' }}" 
+       placeholder="e.g. Computer Science"
+       class="form-control mb-3">
 
-    <input type="file" name="resume" class="form-control mb-2">
+<label>Phone</label>
+<input name="phone" value="{{ student.phone or '' }}" 
+       placeholder="e.g. 0123456789"
+       class="form-control mb-3">
 
-    {% if student.resumePath %}
+<label>CGPA</label>
+<input name="cgpa" value="{{ student.cgpa or '' }}" 
+       placeholder="e.g. 8.5"
+       class="form-control mb-3">
+
+<label>Skills</label>
+<textarea name="skills" class="form-control mb-3"
+          placeholder="e.g. Python, Java, SQL, Machine Learning">{{ student.skills or '' }}</textarea>
+
+<label>Resume</label>
+<input type="file" name="resume" class="form-control mb-3">
+
+<small class="text-muted">
+Upload PDF resume (will overwrite previous one)
+</small>
+
+{% if student.resumePath %}
+    <div class="mt-2">
         <a href="{{ url_for('static', filename=student.resumePath) }}" target="_blank">
             View Current Resume
         </a>
-    {% endif %}
+    </div>
+{% endif %}
 
-    <button class="btn btn-primary mt-2">Update</button>
+<button class="btn btn-primary w-100 mt-3">Update Profile</button>
 
 </form>
+
+</div>
+</div>
 
 {% endblock %}

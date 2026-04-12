@@ -2,7 +2,7 @@ from app.db import get_db
 from .queries import getCompanyCount, getStudentCount, getDriveCount, getApplicationsCount
 from .queries import getVerifiedCompanies, getNotVerifiedCompanies, verifyComp
 from .queries import getStudents
-from .queries import blacklist
+from .queries import blacklist, getBlacklistedCompanies
 from .queries import getActiveDrives, getExpiredDrives, getCancelledDrives, isApprovedDrive, setDriveApproval
 from .queries import Applications
 
@@ -18,8 +18,10 @@ def getCompanyList(q):
     db = get_db()
     notVerifiedCompanyList = getNotVerifiedCompanies(db, q)
     verifiedCompanyList = getVerifiedCompanies(db, q)
+    blacklisted = getBlacklistedCompanies(db)
     
-    return notVerifiedCompanyList, verifiedCompanyList
+    return notVerifiedCompanyList, verifiedCompanyList, blacklisted
+
 
 def verify(id, isVerified):
     db = get_db()

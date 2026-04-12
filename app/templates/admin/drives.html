@@ -2,42 +2,100 @@
 
 {% block content %}
 
-<h3>Drives</h3>
+<h3 class="mb-4">Drives</h3>
 
 <h5>Pending</h5>
+
 {% for d in pendingDrives %}
-    <div class="card p-2 mb-2">
-        {{ d.driveName }}
+<div class="card p-3 mb-3 shadow-sm">
 
-        <form method="POST" action="{{ url_for('admin.approveDrive', driveID=d.ID) }}">
-            <button class="btn btn-success btn-sm">Approve</button>
-        </form>
+    <div class="d-flex justify-content-between align-items-center">
 
-        <form method="POST" action="{{ url_for('admin.rejectDrive', driveID=d.ID) }}">
-            <button class="btn btn-danger btn-sm">Reject</button>
-        </form>
+        <div>
+            <b>{{ d.driveName }}</b>
+            <span class="badge bg-warning text-dark ms-2">Pending</span>
+        </div>
+
+        <div class="d-flex gap-2">
+
+            <form method="POST" action="{{ url_for('admin.approveDrive', driveID=d.ID) }}">
+                <button class="btn btn-success btn-sm">Approve</button>
+            </form>
+
+            <form method="POST" action="{{ url_for('admin.rejectDrive', driveID=d.ID) }}">
+                <button class="btn btn-danger btn-sm">Reject</button>
+            </form>
+
+        </div>
+
     </div>
+
+</div>
 {% endfor %}
+
+{% if not pendingDrives %}
+<p class="text-muted">No pending drives</p>
+{% endif %}
 
 <hr>
 
 <h5>Current</h5>
+
 {% for d in currentDrives %}
-    <div class="card p-2 mb-2">{{ d.driveName }}</div>
+<div class="card p-3 mb-3 shadow-sm">
+
+    <div class="d-flex justify-content-between align-items-center">
+
+        <div>
+            <b>{{ d.driveName }}</b>
+            <span class="badge bg-success ms-2">Active</span>
+        </div>
+
+    </div>
+
+</div>
 {% endfor %}
+
+{% if not currentDrives %}
+<p class="text-muted">No active drives</p>
+{% endif %}
 
 <hr>
 
 <h5>Past</h5>
+
 {% for d in pastDrives %}
-    <div class="card p-2 mb-2">{{ d.driveName }}</div>
+<div class="card p-3 mb-3 shadow-sm">
+
+    <div>
+        <b>{{ d.driveName }}</b>
+        <span class="badge bg-secondary ms-2">Expired</span>
+    </div>
+
+</div>
 {% endfor %}
+
+{% if not pastDrives %}
+<p class="text-muted">No past drives</p>
+{% endif %}
 
 <hr>
 
 <h5>Cancelled</h5>
+
 {% for d in cancelledDrives %}
-    <div class="card p-2 mb-2">{{ d.driveName }}</div>
+<div class="card p-3 mb-3 shadow-sm border-danger">
+
+    <div>
+        <b>{{ d.driveName }}</b>
+        <span class="badge bg-danger ms-2">Cancelled</span>
+    </div>
+
+</div>
 {% endfor %}
+
+{% if not cancelledDrives %}
+<p class="text-muted">No cancelled drives</p>
+{% endif %}
 
 {% endblock %}
