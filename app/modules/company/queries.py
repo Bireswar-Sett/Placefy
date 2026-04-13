@@ -27,12 +27,16 @@ def getExpiredDrives(db, companyID):
     ''', (companyID,)).fetchall()
 
 def drvApplications(db, driveID):
-    applications = db.execute('''
-        select *
-        from applications
-        where driveID = ?
-    ''', (int(driveID),)).fetchall()
-    return applications
+    return db.execute('''
+        select 
+            a.ID,
+            a.status,
+            s.name,
+            s.ID as studentID
+        from applications a
+        join students s on a.studentID = s.ID
+        where a.driveID = ?
+    ''', (driveID,)).fetchall()
 
 def getDriveByID(db, driveID):
     drive = db.execute(

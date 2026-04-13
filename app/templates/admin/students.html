@@ -2,58 +2,82 @@
 
 {% block content %}
 
-<h3 class="mb-4">Students</h3>
+<div class="container py-4">
 
-<form method="GET" class="mb-4">
-    <input name="q" class="form-control" placeholder="Search students">
-</form>
+    <div class="mb-4">
+        <h3 class="mb-0">Students</h3>
+    </div>
 
-<h5>Active Students</h5>
-
-{% for s in students if s.blacklist == 0 %}
-<div class="card p-3 mb-3">
-
-    <div class="d-flex justify-content-between align-items-center">
-
-        <div>
-            <b>{{ s.name }}</b>
+    <form method="GET" class="mb-4">
+        <div class="input-group">
+            <input name="q" class="form-control" placeholder="Search students">
+            <button class="btn btn-outline-primary">Search</button>
         </div>
+    </form>
 
-        <div>
-            <form method="POST" action="{{ url_for('admin.blacklistRoute', userID=s.ID) }}">
-                <button class="btn btn-danger btn-sm">Blacklist</button>
-            </form>
-        </div>
+    <div class="mb-4">
+        <h5 class="mb-3">Active Students</h5>
 
+        {% set active = students | selectattr('blacklist', 'equalto', 0) | list %}
+
+        {% if active %}
+            <div class="row g-3">
+                {% for s in active %}
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="card shadow-sm border-0 h-100">
+
+                        <div class="card-body d-flex flex-column">
+
+                            <h5 class="mb-2">{{ s.name }}</h5>
+
+                            <div class="mt-auto">
+                                <form method="POST" action="{{ url_for('admin.blacklistRoute', userID=s.ID) }}">
+                                    <button class="btn btn-danger w-100">Blacklist</button>
+                                </form>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="text-muted">No active students</p>
+        {% endif %}
+    </div>
+
+    <div class="mb-4">
+        <h5 class="mb-3">Blacklisted Students</h5>
+
+        {% set blocked = students | selectattr('blacklist', 'equalto', 1) | list %}
+
+        {% if blocked %}
+            <div class="row g-3">
+                {% for s in blocked %}
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="card shadow-sm border-danger h-100">
+
+                        <div class="card-body">
+
+                            <h5 class="mb-1">{{ s.name }}</h5>
+                            <span class="badge bg-danger">Blacklisted</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="text-muted">No blacklisted students</p>
+        {% endif %}
     </div>
 
 </div>
-{% endfor %}
-
-{% if not students or students | selectattr('blacklist', 'equalto', 0) | list | length == 0 %}
-<p class="text-muted">No active students</p>
-{% endif %}
-
-<hr>
-
-<h5>Blacklisted Students</h5>
-
-{% for s in students if s.blacklist == 1 %}
-<div class="card p-3 mb-3 border-danger">
-
-    <div class="d-flex justify-content-between align-items-center">
-
-        <div>
-            <b>{{ s.name }}</b>
-            <span class="text-danger ms-2">(Blacklisted)</span>
-        </div>
-    </div>
-
-</div>
-{% endfor %}
-
-{% if not students or students | selectattr('blacklist', 'equalto', 1) | list | length == 0 %}
-<p class="text-muted">No blacklisted students</p>
-{% endif %}
 
 {% endblock %}

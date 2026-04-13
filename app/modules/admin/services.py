@@ -3,8 +3,8 @@ from .queries import getCompanyCount, getStudentCount, getDriveCount, getApplica
 from .queries import getVerifiedCompanies, getNotVerifiedCompanies, verifyComp
 from .queries import getStudents
 from .queries import blacklist, getBlacklistedCompanies
-from .queries import getActiveDrives, getExpiredDrives, getCancelledDrives, isApprovedDrive, setDriveApproval
-from .queries import Applications
+from .queries import getActiveDrives, getExpiredDrives, getCancelledDrives, isApprovedDrive, setDriveApproval, getDriveDetails
+from .queries import Applications, getCompanyDetails, getApplicationDetailsByID
 
 def getCount():
     db = get_db()
@@ -22,6 +22,23 @@ def getCompanyList(q):
     
     return notVerifiedCompanyList, verifiedCompanyList, blacklisted
 
+def getCompanyDetailsService(companyID):
+    db = get_db()
+    company = getCompanyDetails(db, companyID)
+
+    if not company:
+        return None, "Company not found"
+    
+    return company, None
+
+def getDriveDetailsService(driveID):
+    db = get_db()
+    drive = getDriveDetails(db, driveID)
+
+    if not drive:
+        return None, "Drive not found"
+    
+    return drive, None
 
 def verify(id, isVerified):
     db = get_db()
@@ -76,3 +93,13 @@ def getApplications():
 
     applicationsList = Applications(db)
     return applicationsList
+
+def getApplicationDetailsService(appID):
+    db = get_db()
+
+    application = getApplicationDetailsByID(db, appID)
+
+    if not application:
+        return None, "Application not found"
+
+    return application, None

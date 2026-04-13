@@ -1,0 +1,112 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="card shadow-lg border-0">
+
+        <div class="p-4 d-flex justify-content-between align-items-center"
+             style="background: linear-gradient(135deg, #4f46e5, #22c55e); color: white; border-radius: 12px 12px 0 0;">
+
+            <div>
+                <h3 class="mb-1">{{ company.name }}</h3>
+                <small class="opacity-75">Company Profile</small>
+            </div>
+
+            <div>
+                {% if company.isVerified == 1 %}
+                    <span class="badge bg-success px-3 py-2">Verified</span>
+                {% elif company.blacklist == 1 %}
+                    <span class="badge bg-danger px-3 py-2">Blacklisted</span>
+                {% else %}
+                    <span class="badge bg-warning text-dark px-3 py-2">Pending</span>
+                {% endif %}
+            </div>
+
+        </div>
+
+        <div class="card-body p-4">
+
+            <div class="row g-4">
+
+                <!-- Left -->
+                <div class="col-md-6">
+
+                    <div class="mb-4">
+                        <h6 class="text-muted">Basic Info</h6>
+                        <p class="mb-1"><strong>Name:</strong> {{ company.name }}</p>
+
+                        {% if company.website %}
+                            <p class="mb-1">
+                                <strong>Website:</strong>
+                                <a href="{{ company.website }}" target="_blank" rel="noopener noreferrer">
+                                    {{ company.website }}
+                                </a>
+                            </p>
+                        {% else %}
+                            <p class="text-muted mb-1">No website provided</p>
+                        {% endif %}
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <div class="mb-4">
+                        <h6 class="text-muted">Status Info</h6>
+
+                        {% if company.isVerified == 1 %}
+                            <p class="text-success mb-1">✔ Approved and active</p>
+                        {% elif company.blacklist == 1 %}
+                            <p class="text-danger mb-1">✖ Blacklisted</p>
+                        {% else %}
+                            <p class="text-warning mb-1">Awaiting approval</p>
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="mb-4">
+                <h6 class="text-muted">About</h6>
+                <div class="p-3 bg-light rounded">
+                    {{ company.description if company.description else "No description provided." }}
+                </div>
+            </div>
+
+            <hr>
+
+            <div class="d-flex justify-content-end gap-3 flex-wrap">
+
+                
+                    <form method="POST" action="{{ url_for('admin.verifyCompany', companyID=company.ID) }}">
+                        <button class="btn btn-success px-4">
+                            Approve
+                        </button>
+                    </form>
+
+                    <form method="POST" action="{{ url_for('admin.rejectCompany', companyID=company.ID) }}">
+                        <button class="btn btn-danger px-4">
+                            Reject
+                        </button>
+                    </form>
+                
+
+                
+                    <form method="POST" action="{{ url_for('admin.blacklistRoute', userID=company.ID) }}">
+                        <button class="btn btn-warning px-4">
+                            Blacklist
+                        </button>
+                    </form>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

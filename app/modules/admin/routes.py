@@ -1,5 +1,6 @@
 from flask import Blueprint, render_template, request, redirect, url_for, flash, session
 from .services import getCount, getCompanyList, verify, getStudentList, blacklistUser, getDrives, setApproval, getApplications
+from .services import getCompanyDetailsService, getDriveDetailsService, getApplicationDetailsService
 
 admin_bp = Blueprint('admin', __name__, url_prefix='/admin', template_folder='templates')
 
@@ -30,9 +31,21 @@ def companies():
                            verifiedCompanyList = verifiedCompanyList,
                            blacklisted = blacklisted)
 
-@admin_bp.route('/companies/<int:company_id>/verify', methods = ['POST'])
-def verifyCompany(company_id):
-    error = verify(company_id, 1)
+@admin_bp.route('/companies/<int:companyID>')
+def viewCompany(companyID):
+    company, error = getCompanyDetailsService(companyID)
+
+    if error:
+        flash(error, 'error')
+        return redirect(url_for('admin.dashboard'))
+
+    return render_template('admin/company_detail.html',
+                           company=company)
+
+
+@admin_bp.route('/companies/<int:companyID>/verify', methods = ['POST'])
+def verifyCompany(companyID):
+    error = verify(companyID, 1)
     
     if error:
         flash("Something went wrong")
@@ -41,9 +54,9 @@ def verifyCompany(company_id):
     flash('Company verified')
     return redirect(url_for('admin.companies'))
 
-@admin_bp.route('/companies/<int:company_id>/reject', methods = ['POST'])
-def rejectCompany(company_id):
-    error = verify(company_id, -1)
+@admin_bp.route('/companies/<int:companyID>/reject', methods = ['POST'])
+def rejectCompany(companyID):
+    error = verify(companyID, -1)
     
     if error:
         flash("Something went wrong")
@@ -83,6 +96,17 @@ def drives():
                            pendingDrives = pendingDrives,
                            rejectedDrives = rejectedDrives)
 
+@admin_bp.route('/drive/<int:driveID>')
+def viewDrive(driveID):
+    drive, error = getDriveDetailsService(driveID)
+
+    if error:
+        flash(error, 'error')
+        return redirect(url_for('admin.drives'))
+
+    return render_template('admin/dirve_detail.html',
+                           drive=drive)
+
 @admin_bp.route('/drive/<int:driveID>/approve', methods = ['POST'])
 def approveDrive(driveID):
     error = setApproval(driveID, 1)
@@ -106,3 +130,14 @@ def applications():
     applicationsList = getApplications()
     return render_template('admin/applications.html',
                            applicationsList = applicationsList)
+
+@admin_bp.route('/application/<int:appID>')
+def viewApplication(appID):
+    application, error = getApplicationDetailsService(appID)
+
+    if error:
+        flash(error, 'error')
+        return redirect(url_for('admin.applications'))
+
+    return render_template('admin/application_detail.html',
+                           application=application)

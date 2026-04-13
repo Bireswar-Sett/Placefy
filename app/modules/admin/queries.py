@@ -24,7 +24,7 @@ def getApplicationsCount(db):
 
 def getVerifiedCompanies(db, q=None):
     query = '''
-        select c.*
+        select c.ID, c.name
         from company c
         join users u on c.ID = u.ID
         where u.role = 'company'
@@ -54,6 +54,11 @@ def getNotVerifiedCompanies(db, q=None):
         params.append(f"%{q}%")
     companies = db.execute(query, params).fetchall()
     return companies
+
+def getCompanyDetails(db, companyID):
+    return db.execute(
+        'select * from company where ID = ?', (int(companyID),)
+    ).fetchone()
 
 def verifyComp(db, id, isVerified):
     db.execute(
@@ -114,10 +119,34 @@ def setDriveApproval(db, driveID, isApproved):
         'update jobPosting set isApproved = ? where ID = ?', (isApproved, int(driveID))
     )
 
+def getDriveDetails(db, driveID):
+    return db.execute('''
+        select j.*, c.name as company_name
+        from jobPosting j
+        join company c on j.companyID = c.ID
+        where j.ID = ?
+    ''', (int(driveID),)).fetchone()
+
 def Applications(db):
-    return db.execute(
-        'select * from applications'
-    ).fetchall()
+    return db.execute('''
+        select a.*, 
+               s.name as student_name,
+               j.driveName
+        from applications a
+        join students s on a.studentID = s.ID
+        join jobPosting j on a.driveID = j.ID
+    ''').fetchall()
+
+def getApplicationDetailsByID(db, appID):
+    return db.execute('''
+        select a.*, 
+               s.name, s.dept, s.cgpa, s.skills, s.resumePath,
+               j.companyID, j.driveName
+        from applications a
+        join students s on a.studentID = s.ID
+        join jobPosting j on a.driveID = j.ID
+        where a.ID = ?
+    ''', (int(appID),)).fetchone()
 
 def getBlacklistedCompanies(db):
     return db.execute(

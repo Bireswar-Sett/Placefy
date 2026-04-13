@@ -6,9 +6,9 @@ auth_bp = Blueprint('auth', __name__, url_prefix='/auth', template_folder='templ
 @auth_bp.route('/register/student', methods=['GET', 'POST'])
 def studentRegister():
     if request.method == 'POST':
-        name = request.form['name']
-        email = request.form['email']
-        password = request.form['password']
+        name = request.form.get('name')
+        email = request.form.get('email')
+        password = request.form.get('password')
 
         errors = validate_register(email, password)
         if errors:
@@ -29,10 +29,10 @@ def studentRegister():
 @auth_bp.route('/register/company', methods = ['POST', 'GET'])
 def companyRegister():
     if request.method == 'POST':
-        name = request.form['name']
-        email = request.form['email']
-        website = request.form['website']
-        password = request.form['password']
+        name = request.form.get('name')
+        email = request.form.get('email')
+        website = request.form.get('website')
+        password = request.form.get('password')
 
         errors = validate_register(email, password)
 
@@ -60,8 +60,8 @@ def companyRegister():
 @auth_bp.route('/login', methods=['GET', 'POST'])
 def login():
     if request.method == 'POST':
-        email = request.form['email'].strip()
-        password = request.form['password']
+        email = request.form.get('email', '').strip()
+        password = request.form.get('password')
 
         errors = validate_login(email, password)
         if errors:

@@ -2,16 +2,76 @@
 
 {% block content %}
 
-<h3>{{ drive.companyName }}</h3>
+<div class="container py-5">
 
-<p><b>Role:</b> {{ drive.jobTitle }}</p>
-<p><b>Description:</b> {{ drive.jobDescription }}</p>
-<p><b>Eligibility:</b> {{ drive.eligibility }}</p>
-<p><b>Salary:</b> {{ drive.salaryRange }}</p>
-<p><b>Location:</b> {{ drive.jobLocation }}</p>
+    <div class="card shadow-lg border-0">
 
-<form method="POST" action="{{ url_for('student.apply', driveID=drive.ID) }}">
-    <button class="btn btn-success">Apply</button>
-</form>
+        <div class="p-4 d-flex justify-content-between align-items-center"
+             style="background: linear-gradient(135deg, #3b82f6, #22c55e); color: white; border-radius: 12px 12px 0 0;">
+
+            <div>
+                <h3 class="mb-1">{{ drive.companyName }}</h3>
+                <small class="opacity-75">{{ drive.jobTitle }}</small>
+            </div>
+
+            <span class="badge bg-light text-dark px-3 py-2">
+                Drive
+            </span>
+
+        </div>
+
+        <div class="card-body p-4">
+
+            <div class="row g-4">
+
+                <div class="col-md-6">
+
+                    <div class="mb-4">
+                        <h6 class="text-muted">Role Details</h6>
+                        <p class="mb-1"><strong>Position:</strong> {{ drive.jobTitle }}</p>
+                        <p class="mb-1"><strong>Location:</strong> {{ drive.jobLocation }}</p>
+                        <p class="mb-1"><strong>Salary:</strong> {{ drive.salaryRange }}</p>
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <div class="mb-4">
+                        <h6 class="text-muted">Eligibility</h6>
+                        <div class="p-3 bg-light rounded">
+                            {{ drive.eligibility }}
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="mb-4">
+                <h6 class="text-muted">Job Description</h6>
+                <div class="p-3 bg-light rounded">
+                    {{ drive.jobDescription }}
+                </div>
+            </div>
+
+            <hr>
+
+            <!-- Action -->
+            <div class="d-flex justify-content-end">
+
+                <form method="POST" action="{{ url_for('student.apply', driveID=drive.ID) }}">
+                    <button class="btn btn-success px-4 py-2">
+                        Apply Now
+                    </button>
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
 
 {% endblock %}

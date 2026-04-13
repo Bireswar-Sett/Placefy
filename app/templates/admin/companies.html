@@ -2,95 +2,143 @@
 
 {% block content %}
 
-<h3 class="mb-4">Companies</h3>
+<div class="container py-4">
 
-<form method="GET" class="mb-4">
-    <input name="q" class="form-control" placeholder="Search companies">
-</form>
+    <div class="mb-4">
+        <h3 class="mb-0">Companies</h3>
+    </div>
 
-<h5>Pending</h5>
-
-{% for c in notVerifiedCompanyList %}
-<div class="card p-3 mb-3 shadow-sm">
-
-    <div class="d-flex justify-content-between align-items-center">
-
-        <div>
-            <b>{{ c.name }}</b>
-            <span class="badge bg-warning text-dark ms-2">Pending</span>
+    <form method="GET" class="mb-4">
+        <div class="input-group">
+            <input name="q" class="form-control" placeholder="Search companies">
+            <button class="btn btn-outline-primary">Search</button>
         </div>
+    </form>
 
-        <div class="d-flex gap-2">
+    <div class="mb-4">
+        <h5 class="mb-3">Pending</h5>
 
-            <form method="POST" action="{{ url_for('admin.verifyCompany', company_id=c.ID) }}">
-                <button class="btn btn-success btn-sm">Approve</button>
-            </form>
+        {% if notVerifiedCompanyList %}
+            <div class="row g-3">
+                {% for c in notVerifiedCompanyList %}
+                <div class="col-md-6 col-lg-4">
 
-            <form method="POST" action="{{ url_for('admin.rejectCompany', company_id=c.ID) }}">
-                <button class="btn btn-danger btn-sm">Reject</button>
-            </form>
+                    <div class="card shadow-sm border-0 h-100">
 
-        </div>
+                        <div class="card-body d-flex flex-column">
 
+                            <div class="mb-2">
+                                <h5 class="mb-1">{{ c.name }}</h5>
+                                <span class="badge bg-warning text-dark">Pending</span>
+                            </div>
+
+                            <div class="mt-auto d-flex flex-column gap-2">
+
+                                <a href="{{ url_for('admin.viewCompany', companyID=c.ID) }}"
+                                   class="btn btn-primary w-100">
+                                    View Profile →
+                                </a>
+
+                                <div class="d-flex gap-2">
+                                    <form method="POST" action="{{ url_for('admin.verifyCompany', companyID=c.ID) }}" class="w-100">
+                                        <button class="btn btn-success w-100">Approve</button>
+                                    </form>
+
+                                    <form method="POST" action="{{ url_for('admin.rejectCompany', companyID=c.ID) }}" class="w-100">
+                                        <button class="btn btn-danger w-100">Reject</button>
+                                    </form>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="text-muted">No pending companies</p>
+        {% endif %}
+    </div>
+
+    <div class="mb-4">
+        <h5 class="mb-3">Verified</h5>
+
+        {% if verifiedCompanyList %}
+            <div class="row g-3">
+                {% for c in verifiedCompanyList %}
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="card shadow-sm border-0 h-100">
+
+                        <div class="card-body d-flex flex-column">
+
+                            <div class="mb-2">
+                                <h5 class="mb-1">{{ c.name }}</h5>
+                                <span class="badge bg-success">Verified</span>
+                            </div>
+
+                            <div class="mt-auto d-flex flex-column gap-2">
+                                <a href="{{ url_for('admin.viewCompany', companyID=c.ID) }}"
+                                   class="btn btn-primary w-100">
+                                    View Details →
+                                </a>
+
+                                <form method="POST" action="{{ url_for('admin.blacklistRoute', userID=c.ID) }}">
+                                    <button class="btn btn-warning w-100">Blacklist</button>
+                                </form>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="text-muted">No verified companies</p>
+        {% endif %}
+    </div>
+
+    <div class="mb-4">
+        <h5 class="mb-3">Blacklisted</h5>
+
+        {% if blacklisted %}
+            <div class="row g-3">
+                {% for c in blacklisted %}
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="card shadow-sm border-danger h-100">
+
+                        <div class="card-body d-flex flex-column">
+
+                            <div class="mb-3">
+                                <h5 class="mb-1">{{ c.name }}</h5>
+                                <span class="badge bg-danger">Blacklisted</span>
+                            </div>
+
+                            <div class="mt-auto">
+                                <a href="{{ url_for('admin.viewCompany', companyID=c.ID) }}"
+                                   class="btn btn-primary w-100">
+                                    View Details →
+                                </a>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="text-muted">No blacklisted companies</p>
+        {% endif %}
     </div>
 
 </div>
-{% endfor %}
-
-{% if not notVerifiedCompanyList %}
-<p class="text-muted">No pending companies</p>
-{% endif %}
-
-<hr>
-
-<h5>Verified</h5>
-
-{% for c in verifiedCompanyList %}
-<div class="card p-3 mb-3 shadow-sm">
-
-    <div class="d-flex justify-content-between align-items-center">
-
-        <div>
-            <b>{{ c.name }}</b>
-            <span class="badge bg-success ms-2">Verified</span>
-        </div>
-
-        <div>
-            <form method="POST" action="{{ url_for('admin.blacklistRoute', userID=c.ID) }}">
-                <button class="btn btn-warning btn-sm">Blacklist</button>
-            </form>
-        </div>
-
-    </div>
-
-</div>
-{% endfor %}
-
-{% if not verifiedCompanyList %}
-<p class="text-muted">No verified companies</p>
-{% endif %}
-
-<hr>
-
-<h5>Blacklisted</h5>
-
-{% for c in blacklisted %}
-<div class="card p-3 mb-3 shadow-sm border-danger">
-
-    <div class="d-flex justify-content-between align-items-center">
-
-        <div>
-            <b>{{ c.name }}</b>
-            <span class="badge bg-danger ms-2">Blacklisted</span>
-        </div>
-
-    </div>
-
-</div>
-{% endfor %}
-
-{% if not blacklisted %}
-<p class="text-muted">No blacklisted companies</p>
-{% endif %}
 
 {% endblock %}

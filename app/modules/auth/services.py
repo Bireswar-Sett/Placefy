@@ -40,7 +40,10 @@ def register_company(email, password, name, website):
 
         if error:
             raise Exception(error)
-            # Make a custom exception class later only if I get time lol
+            # Make a custom exception class later only if I get time
+
+        if not website.startswith("http"):
+            website = "https://" + website
 
         create_company(db, user_id, name, website)
         db.commit()
@@ -61,5 +64,8 @@ def login_user(email, password):
     
     if user['blacklist']:
         return None, "Account Suspended"
+
+    if user['role'] == 'company' and user['isVerified'] != 1:
+        return None, "Account not verified yet"
 
     return user, None    

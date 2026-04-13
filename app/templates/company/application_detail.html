@@ -2,29 +2,105 @@
 
 {% block content %}
 
-<h3>{{ application.name }}</h3>
+<div class="container py-5">
 
-<p>Dept: {{ application.dept }}</p>
-<p>CGPA: {{ application.cgpa }}</p>
-<p>Skills: {{ application.skills }}</p>
+    <div class="card shadow-lg border-0">
 
-{% if application.resumePath %}
-    <a href="{{ url_for('static', filename=application.resumePath) }}" target="_blank">
-        View Resume
-    </a>
-{% else %}
-    <p class="text-muted">No resume has been uploaded</p>
-{% endif %}
+        <div class="p-4 d-flex justify-content-between align-items-center"
+             style="background: linear-gradient(135deg, #4f46e5, #22c55e); color: white; border-radius: 12px 12px 0 0;">
 
-<hr>
+            <div>
+                <h3 class="mb-1">{{ application.name }}</h3>
+                <small class="opacity-75">{{ application.dept }}</small>
+            </div>
 
-<form method="POST" action="{{ url_for('company.updateApplication', appID=application.ID) }}">
-    <select name="status" class="form-control mb-2">
-        <option value="accepted">Accept</option>
-        <option value="rejected">Reject</option>
-    </select>
+            <div>
+                {% if application.status == 'accepted' %}
+                    <span class="badge bg-success px-3 py-2">Accepted</span>
+                {% elif application.status == 'rejected' %}
+                    <span class="badge bg-danger px-3 py-2">Rejected</span>
+                {% else %}
+                    <span class="badge bg-secondary px-3 py-2">Waiting</span>
+                {% endif %}
+            </div>
 
-    <button class="btn btn-success">Update Status</button>
-</form>
+        </div>
+
+        <div class="card-body p-4">
+
+            <div class="row g-4">
+
+                <div class="col-md-6">
+
+                    <div class="mb-4">
+                        <h6 class="text-muted">Academic Information</h6>
+                        <p class="mb-1"><strong>CGPA:</strong> {{ application.cgpa }}</p>
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <div class="mb-4">
+                        <h6 class="text-muted">Skills</h6>
+
+                        {% if application.skills %}
+                            <div class="d-flex flex-wrap gap-2">
+                                {% for skill in application.skills.split(',') %}
+                                    <span class="badge bg-light text-dark border">
+                                        {{ skill.strip() }}
+                                    </span>
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            <p class="text-muted mb-0">No skills specified</p>
+                        {% endif %}
+
+                    </div>
+
+                    <div class="mb-4">
+                        <h6 class="text-muted">Resume</h6>
+
+                        {% if application.resumePath %}
+                            <a href="{{ url_for('static', filename=application.resumePath) }}"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="btn btn-outline-primary btn-sm">
+                                View Resume →
+                            </a>
+                        {% else %}
+                            <p class="text-muted mb-0">No resume uploaded</p>
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <hr>
+
+            <form method="POST" action="{{ url_for('company.updateApplication', appID=application.ID) }}">
+
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+                    <select name="status" class="form-select w-auto">
+                        <option value="accepted" {% if application.status == 'accepted' %}selected{% endif %}>Accept</option>
+                        <option value="rejected" {% if application.status == 'rejected' %}selected{% endif %}>Reject</option>
+                    </select>
+
+                    <button class="btn btn-success px-4">
+                        Update Decision
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
 
 {% endblock %}
