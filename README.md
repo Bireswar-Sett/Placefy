@@ -166,15 +166,3 @@ http://127.0.0.1:5000
 
 * Designed as part of an academic project milestone
 * Focused on functionality, clarity, and modular structure
-
----
-
-## 🧑‍💻 Author
-
-Bireswar Sett
-
----
-
-## 🧨 Fun Fact
-
-There *may or may not* be a hidden cat somewhere in the UI 👀
