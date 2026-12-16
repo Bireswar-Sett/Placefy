@@ -1,0 +1,33 @@
+Reproducible extraction instructions
+=====================================
+
+Source: the interactive "Daily revenue" chart for assignment
+c08e1c6e6073d803218c5934.
+
+Procedure:
+1. Open the assignment's chart page in an authenticated browser session.
+2. For each date code D01 through D12, select the corresponding date button below the chart (or hover/click its plotted point).
+3. Read the exact integer shown in the USD tooltip beneath the chart. Do not estimate from the plotted point or y-axis.
+4. Record the date code and displayed integer.
+5. Repeat until all twelve codes are present.
+6. Validate that the keys are exactly D01, D02, ..., D12 and every value is a whole-dollar integer.
+7. Serialize as JSON with top-level keys "assignment" and "values".
+
+Transcribed tooltip values:
+D01 54943
+D02 31104
+D03 45652
+D04 68242
+D05 86232
+D06 72632
+D07 99650
+D08 93452
+D09 18512
+D10 42921
+D11 44447
+D12 68452
+
+The values above were read from user-supplied screenshots showing the selected date and exact USD tooltip. No axis-based interpolation or rounding was used.
+
+Security:
+Do not include the signed chart URL, quiz signature, authentication tokens, or student email in this repository.
